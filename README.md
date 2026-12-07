@@ -40,4 +40,68 @@ Change to the location of the local repository. Notice that gitBash uses Linux s
 cd "/C/Users/local user/Desktop/Udvikling/GitTutorial/Standard-Simultaneous-Isolated-Workflow"
 ```
 IMPORTANT!
-All work done in gitBash must take place within the master folder of the project on the local pc  
+All work done in gitBash must take place within the master folder of the project on the local pc.   
+
+## Creating a develop branches    
+IMPORTANT! This is done by the integrator, release manager of the project.  
+
+```
+git pull --ff-only origin master
+git switch -c develop
+git push -u origin develop
+```
+-- ff stands for fast forward  
+git pull --ff-only origin master — ensures that local master is synchronized with GitHub  
+git switch -c develop — creates the local develop branch from master and switches to it  
+git push -u origin develop — creates the remote develop branch and establishes upstream tracking. 
+
+## Creating a module branch
+This is where the actual work is done. In this example, development takes place simultaneously and in isolation.  
+Isolation is achieved through module-specific folders and dedicated module branches.  
+IMPORTANT! The module branches are created by the Integrator of the project.    
+```
+This is where the actual development work is carried out. In this example, development takes place simultaneously and in isolation.
+
+Isolation is achieved through module-specific folders and dedicated module branches.
+
+IMPORTANT! The module branches are created by the Integrator of the project.
+
+Ensure that the working tree is clean before proceeding.
+
+git switch develop
+git pull --ff-only origin develop
+
+git branch moduleA
+git branch moduleB
+git branch moduleC
+
+git push -u origin moduleA
+git push -u origin moduleB
+git push -u origin moduleC
+git push -u origin moduleA moduleB moduleC
+```
+git switch develop — switches to the develop branch.   
+git pull --ff-only origin develop — synchronizes the local develop branch with GitHub.    
+git branch moduleA — creates the moduleA branch without switching to it.  
+git branch moduleB — creates the moduleB branch without switching to it.  
+git branch moduleC — creates the moduleC branch without switching to it.  
+git push -u origin moduleA moduleB moduleC — creates the corresponding remote branches and establishes upstream tracking.  
+
+## Inviting contributors  
+IMPORTANT! This is done remotely on GitHub by the repository owner. This is usually also the integrator and the Release Manager  
+IMPORTANT! Each contributor must have their own GitHub account.  
+To invite a contributor:  
+Open the project repository on GitHub.  
+Select Settings.  
+Select Collaborators under Access.  
+Select Add people.  
+Enter the contributor's GitHub username.  
+Send the invitation.  
+The contributor must accept the invitation before development work can begin.  
+After accepting the invitation, the contributor has write access to the shared repository and can clone the project, work on the assigned module branch, commit and push changes, and create pull requests.  
+IMPORTANT! Contributors must only perform development work within their assigned module folder and on their corresponding module branch.  
+Contributors must not directly modify the master or develop branches. These are NOT enforced rules!  
+
+## Cloning by a contributer
+
+
