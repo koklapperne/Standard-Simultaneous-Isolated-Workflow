@@ -134,8 +134,8 @@ git add -A
 git commit -m "Work done on moduleA"
 git push
 ```
-git pull --ff-only — synchronizes the local moduleA branch with GitHub without creating a merge commit, just to be sure
-git add -A — stages all local file changes.
+git pull --ff-only — synchronizes the local moduleA branch with GitHub without creating a merge commit, just to be sure.  
+git add -A — stages all local file changes.  
 git commit -m "Work done on moduleA" — commits the staged changes locally.
 git push — transfers the commits to GitHub.
 This is the local work cycle for the contributor.
