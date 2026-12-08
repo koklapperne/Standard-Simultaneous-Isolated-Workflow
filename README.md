@@ -89,7 +89,7 @@ git branch moduleC — creates the moduleC branch without switching to it.
 git push -u origin moduleA moduleB moduleC — creates the corresponding remote branches and establishes upstream tracking.  
 
 ## Inviting contributors  
-IMPORTANT! This is done remotely on GitHub by the repository owner. This is usually also the integrator and the Release Manager  
+IMPORTANT! This is done remotely on GitHub by the repository owner. This is usually also the integrator and the release manager  
 IMPORTANT! Each contributor MUST have their own GitHub account.  
 To invite a contributor:  
 Open the project repository on GitHub.  
@@ -140,3 +140,33 @@ git commit -m "Work done on moduleA" — commits the staged changes locally.
 git push — transfers the commits to GitHub.  
 This is the local work cycle for the contributor.  
 IMPORTANT! The contributor must take great care only to work in the module specific folder.  
+
+
+## Create a pull request from a module branch in to develop branch:  
+When development on a module branch has reached a sufficiently stable and tested state, the contributor can decide that the module is ready for integration into the develop branch.
+This is achieved by creating a pull request on GitHub and requesting a review from the Integrator.  
+The Integrator reviews the proposed changes and can approve the pull request, request further changes or reject it.  
+
+Create a pull request to develop:
+IMPORTANT! This is done by the contrbutor on GitHub.    
+Open the shared Standard-Simultaneous-Isolated-Workflow repository.  
+Select Pull requests.  
+Select New pull request.  
+Select develop as the base branch.  
+Select moduleA as the compare branch.  
+Select Create pull request.  
+Enter a title and description of the completed development.  
+Select the Integrator under Reviewers.  
+Submit the pull request.  
+
+## Merge module branch in to develop branch
+Once approved, the Integrator merges the module branch into develop.  
+After successful integration, development work can continue on the module branch, and the cycle can be repeated.  
+IMPORTANT! Only the Integrator is authorized to merge module branches into develop. 
+IMPORTANT! This is done remotely on GitHub.   
+  
+
+## Synchronizing module branches with develop
+When a module branch has been successfully merged into develop, contributors should synchronize their active module branches with develop.
+This ensures that all contributors have access to the latest integrated version of the project while retaining their individual development work.
+IMPORTANT! Synchronization must be performed from develop into the individual module branches, not the other way around.
