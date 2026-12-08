@@ -139,4 +139,4 @@ git add -A — stages all local file changes.
 git commit -m "Work done on moduleA" — commits the staged changes locally.  
 git push — transfers the commits to GitHub.  
 This is the local work cycle for the contributor.  
-IMPORTANT! The contributor must take greate care only to work in the module specific folder.  
+IMPORTANT! The contributor must take great care only to work in the module specific folder.  
