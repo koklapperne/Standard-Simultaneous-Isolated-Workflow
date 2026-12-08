@@ -139,16 +139,15 @@ git add -A — stages all local file changes.
 git commit -m "Work done on moduleA" — commits the staged changes locally.  
 git push — transfers the commits to GitHub.  
 This is the local work cycle for the contributor.  
-IMPORTANT! The contributor must take great care only to work in the module specific folder.  
+IMPORTANT! The contributor must take great care only to work in the module specific folder. This crusial!  
 
-
-## Create a pull request from a module branch in to develop branch:  
+## Create a pull request from a module branch in to develop branch.    
 When development on a module branch has reached a sufficiently stable and tested state, the contributor can decide that the module is ready for integration into the develop branch.
 This is achieved by creating a pull request on GitHub and requesting a review from the Integrator.  
 The Integrator reviews the proposed changes and can approve the pull request, request further changes or reject it.  
 
-Create a pull request to develop:
-IMPORTANT! This is done by the contrbutor on GitHub.    
+Create a pull request to develop:  
+IMPORTANT! This is done by the contrbutor on GitHub.      
 Open the shared Standard-Simultaneous-Isolated-Workflow repository.  
 Select Pull requests.  
 Select New pull request.  
@@ -159,14 +158,79 @@ Enter a title and description of the completed development.
 Select the Integrator under Reviewers.  
 Submit the pull request.  
 
-## Merge module branch in to develop branch
-Once approved, the Integrator merges the module branch into develop.  
-After successful integration, development work can continue on the module branch, and the cycle can be repeated.  
+## Integrator evaluates the module branch 
+The integrator needs to evaluate the module branch before merging it to develop. This is done on the integrators local pc by changing to the relevant module brach and pull the changes.
+In this example moduleA needs to be evaluated. 
+```
+git checkout moduleA
+git pull --ff-only
+```
+git checkout moduleA — changes to the moduleA branch.  
+git pull --ff-only — synchronizes the local moduleA branch with GitHub without creating a merge commit.  
+The integrator can now see all changes made by the contributor and submit it to relevant testing and review
+
+## Integrator merges the module branch into develop.  
+After successful testing and review the integrator is ready to merge the module branch in to develop.
 IMPORTANT! Only the Integrator is authorized to merge module branches into develop. 
-IMPORTANT! This is done remotely on GitHub.   
-  
+IMPORTANT! The merge is performed remotely on GitHub.  
+
+Merge developA branch in to develop branch:  
+Open the corresponding pull request on GitHub.  
+Approve the pull request.  
+Select Create a merge commit as the merge method.  
+Select Merge pull request and confirm the merge.  
 
 ## Synchronizing module branches with develop
-When a module branch has been successfully merged into develop, contributors should synchronize their active module branches with develop.
+When a module branch has been successfully merged into develop, the integrator contributors should synchronize their active module branches with develop.
 This ensures that all contributors have access to the latest integrated version of the project while retaining their individual development work.
-IMPORTANT! Synchronization must be performed from develop into the individual module branches, not the other way around.
+IMPORTANT! Synchronization must be performed from develop into the individual module branches, not the other way around. This is crusial!  
+After the merge has been successfully completed, the Integrator must synchronize the develop branch on the local pc.  
+```
+git checkout develop  
+git pull --ff-only  
+```
+The integrator is now the only one with an updated develop branch. All contributors must now synchronize their branches both remote and local. To archive this the integrator must add a comment to the completed pull request from moduleA brach to develop branch.  
+IMPORTANT! This is done remote on GitHub.    
+Add a comment to the pull request:   
+Open the shared repository on GitHub.  
+Select the Pull requests tab.  
+Select Closed to display completed pull requests.  
+Open the pull request for the merge from moduleA into develop.  
+Select the Conversation tab.  
+Scroll to the bottom of the page to the Add a comment text box.  
+Enter a message: 
+All contributors must be informed: @ContributorA @ContributorB @ContributorC are just examples on contributor usernames.  
+After reading the message each contributor must synchronize their branch with the changes. This example is for contributor B:  
+```
+git checkout develop
+git pull --ff-only
+git checkout moduleB
+git pull --ff-only
+git merge develop
+git push
+```
+git checkout develop — switches to the local develop branch.  
+git pull --ff-only — synchronizes the local develop branch with GitHub without creating a merge commit.  
+git checkout moduleB — switches back to the assigned module branch.  
+git pull --ff-only — synchronizes the local moduleB branch with GitHub.  
+git merge develop — merges the latest integrated changes from develop into the local moduleB branch while retaining the individual development work.  
+git push — transfers the updated moduleB branch to GitHub.  
+After successful synchronization, development on the moduleB branch can now resume.  
+IMPORTANT! Merge conflicts are not included in this tutorial.
+
+## Create a pull request from develop to master
+When the develop branch has reached a sufficiently stable and tested state the integrator can decide that develop can be merged with master. This is done the same way as when a module branch is merged with develop branch.
+This is achieved by creating a pull request on GitHub and requesting a review from the release manager.
+
+Create a pull request to master:    
+IMPORTANT! This is done by the integrator on GitHub.  
+IMPORTANT! In this example the intergrator and the release manager MUST have different gitHub accounts.   
+Open the shared Standard-Simultaneous-Isolated-Workflow repository.    
+Select Pull requests.    
+Select New pull request.    
+Select master as the base branch.    
+Select develop as the compare branch.    
+Select Create pull request.    
+Enter a title and description of the completed development.    
+Select the release manager under Reviewers.    
+Submit the pull request.    
