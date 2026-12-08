@@ -30,10 +30,10 @@ Simultaneous work can be done in isolated modules. In this example isolation is 
 moduleA, moduleB and moduleC. A contributor is assigned to each module.   
 
 ## Creating remote master repository on GitHub  
-Not a part of this tutorial. Follow tutorial on creating a remote master repository on GitHub.  
+This is done by the release manager. Not a part of this tutorial. Follow tutorial on creating a remote master repository on GitHub.  
 
 ## Creating local master repository
-Not a part of this tutorial. Follow tutorial on creating a local master repository on GitHub.    
+This is done by the release manager. Not a part of this tutorial. Follow tutorial on creating a local master repository on GitHub.    
 
 ## Changing to the local repository  
 Change to the location of the local repository. Notice that gitBash uses Linux style syntax  
@@ -44,7 +44,7 @@ IMPORTANT!
 All work done in gitBash must take place within the top folder of the project on the local pc.   
 
 ## Creating a develop branches    
-IMPORTANT! This is done by the integrator, release manager of the project.  
+IMPORTANT! This is done by the release manager of the project.  
 
 ```
 git pull --ff-only origin master
@@ -59,16 +59,10 @@ git push -u origin develop — creates the remote develop branch and establishes
 ## Creating a module branch
 This is where the actual work is done. In this example, development takes place simultaneously and in isolation.  
 Isolation is achieved through module-specific folders and dedicated module branches.  
-IMPORTANT! The module branches are created by the Integrator of the project.    
-
+IMPORTANT! The module branches are created by the integrator of the project.    
 This is where the actual development work is carried out. In this example, development takes place simultaneously and in isolation.
-
 Isolation is achieved through module-specific folders and dedicated module branches.
-
-IMPORTANT! The module branches are created by the Integrator of the project.
-
 Ensure that the working tree is clean before proceeding.
-
 ```
 git switch develop
 git pull --ff-only origin develop
