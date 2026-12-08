@@ -9,10 +9,11 @@ Each contributor works within a dedicated and logically independent part of the 
   
 Controlled integration:  
 Completed topics are reviewed and integrated into the develop branch under the authority of an integrator.  
+IMPORTANT! In this example the integrator must have a unique GitHub account. 
   
 Controlled release:   
-The integrated development version is tested and approved before being merged into the master branch under the authority of a Release Manager.  
-The Integrator and Release Manager roles can be performed by the same person.    
+The integrated development version is tested and approved before being merged into the master branch under the authority of a release manager.  
+IMPORTANT! In this example the release manager must have a unique GitHub account.
   
 IMPORTANT! Development is simultaneous and isolated. Integration and release are sequential and centrally controlled.  
 
