@@ -123,8 +123,8 @@ The contributor must manually change to the asisigned module branch. This is cru
 git checkout moduleA
 git pull --ff-only
 ```
-git checkout moduleA — creates a local tracking branch if required and switches to it.
-git pull --ff-only — synchronizes the local moduleA branch with GitHub without creating a merge commit.
+git checkout moduleA — creates a local tracking branch if required and switches to it.  
+git pull --ff-only — synchronizes the local moduleA branch with GitHub without creating a merge commit.  
 
 ## Work in the assigned module branch
 The contributor is now ready to work in the assigned module branch.  The standard workflow is:
