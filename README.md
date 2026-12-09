@@ -219,7 +219,6 @@ This is achieved by creating a pull request on GitHub and requesting a review fr
 
 Create a pull request to master:    
 IMPORTANT! This is done by the integrator on GitHub.  
-IMPORTANT! In this example the intergrator and the release manager MUST have different gitHub accounts.   
 Open the shared Standard-Simultaneous-Isolated-Workflow repository.    
 Select Pull requests.    
 Select New pull request.    
@@ -228,4 +227,18 @@ Select develop as the compare branch.
 Select Create pull request.    
 Enter a title and description of the completed development.    
 Select the release manager under Reviewers.    
-Submit the pull request.    
+Submit the pull request.
+## Relesase manager evaluates the develop branch 
+The release manager needs to evaluate the develop branch before merging it to master. This is done on the release managers local pc by changing to develop branch and pull the changes.
+```
+git checkout develop
+git pull --ff-only
+```
+git checkout develop — changes to the devel branch.  
+git pull --ff-only — synchronizes the local develop branch with GitHub without creating a merge commit.  
+The resource manager can now see all changes made in develop and submit it to relevant testing and review.
+
+## Release manager merges the develop branch into master.  
+After successful testing and review the release manager is ready to merge the develop branch in to master.
+IMPORTANT! Only the release manager is authorized to merge develop branches into master. 
+IMPORTANT! The merge is performed remotely on GitHub.  
