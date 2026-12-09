@@ -169,17 +169,17 @@ After successful testing and review the integrator is ready to merge the module 
 IMPORTANT! Only the Integrator is authorized to merge module branches into develop. 
 IMPORTANT! The merge is performed remotely on GitHub.  
 
-Merge developA branch in to develop branch:  
+Merge moduleA branch in to develop branch:  
 Open the corresponding pull request on GitHub.  
 Approve the pull request.  
 Select Create a merge commit as the merge method.  
 Select Merge pull request and confirm the merge.  
 
 ## Synchronizing module branches with develop
-When a module branch has been successfully merged into develop, the integrator contributors should synchronize their active module branches with develop.
+When a module branch has been successfully merged into develop, the integrator and contributors should synchronize their active module branches with develop.
 This ensures that all contributors have access to the latest integrated version of the project while retaining their individual development work.
 IMPORTANT! Synchronization must be performed from develop into the individual module branches, not the other way around. This is crusial!  
-After the merge has been successfully completed, the Integrator must synchronize the develop branch on the local pc.  
+After the merge has been successfully completed on GitHub, the Integrator must synchronize the develop branch on the local pc.  
 ```
 git checkout develop  
 git pull --ff-only  
@@ -239,6 +239,23 @@ git pull --ff-only — synchronizes the local develop branch with GitHub without
 The resource manager can now see all changes made in develop and submit it to relevant testing and review.
 
 ## Release manager merges the develop branch into master.  
-After successful testing and review the release manager is ready to merge the develop branch in to master.
-IMPORTANT! Only the release manager is authorized to merge develop branches into master. 
+After successful testing and review the release manager is ready to merge the develop branch in to master.  
+IMPORTANT! Only the release manager is authorized to merge develop branches into master.  
 IMPORTANT! The merge is performed remotely on GitHub.  
+
+Merge develop branch in to master:  
+Open the corresponding pull request on GitHub.  
+Approve the pull request.  
+Select Create a merge commit as the merge method.  
+Select Merge pull request and confirm the merge.
+
+## Synchronizing branches with master
+When develop branch has been successfully merged into master, everyone should synchronize their active branches.
+This ensures that everyone have access to the latest integrated version of the project while retaining their individual development work.
+IMPORTANT! Synchronization must be performed from master into the individual branches, not the other way around. This is crusial!  
+After the merge has been successfully completed on GitHub, the release mamanager must synchronize the master branch on the local pc.
+```
+git checkout master  
+git pull --ff-only  
+```
+The release mamanager is now the only one with an updated develop branch. Everyone else must now synchronize their branches both remote and local. To archive this the integrator must add a comment to the completed pull request from develop branch to master.  
