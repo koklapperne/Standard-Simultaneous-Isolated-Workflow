@@ -236,7 +236,7 @@ git pull --ff-only
 ```
 git checkout develop — changes to the devel branch.  
 git pull --ff-only — synchronizes the local develop branch with GitHub without creating a merge commit.  
-The resource manager can now see all changes made in develop and submit it to relevant testing and review.
+The release manager can now see all changes made in develop and submit it to relevant testing and review.
 
 ## Release manager merges the develop branch into master.  
 After successful testing and review the release manager is ready to merge the develop branch in to master.  
@@ -249,42 +249,10 @@ Approve the pull request.
 Select Create a merge commit as the merge method.  
 Select Merge pull request and confirm the merge.
 
-## Synchronizing branches with master
-When develop branch has been successfully merged into master, everyone should synchronize their active branches.
-This ensures that everyone have access to the latest integrated version of the project while retaining their individual development work.
-IMPORTANT! Synchronization must be performed from master into the individual branches, not the other way around. This is crusial!  
-After the merge has been successfully completed on GitHub, the release mamanager must synchronize the master branch on the local pc.
+## Synchronizing local master branch with master branch on GitHub
+When develop branch has been successfully merged into master on GitHub, the release mamanager must synchronize the master branch on the local pc.
 ```
 git checkout master  
 git pull --ff-only  
 ```
-The release mamanager is now the only one with an updated develop branch. Everyone else must now synchronize their branches both remote and local. To archive this the release mamanger must add a comment to the completed pull request from develop branch to master.  
-IMPORTANT! This is done remote on GitHub.    
-Add a comment to the pull request:   
-Open the shared repository on GitHub.  
-Select the Pull requests tab.  
-Select Closed to display completed pull requests.  
-Open the pull request for the merge from moduleA into develop.  
-Select the Conversation tab.  
-Scroll to the bottom of the page to the Add a comment text box.  
-Enter a message: 
-All contributors must be informed: @Integrator, @ContributorA @ContributorB @ContributorC are just examples on usernames.  
-After reading the message everyone must synchronize their branch with the changes.  
-This example is for the integrator:
-```
-git checkout master
-git pull --ff-only
-git checkout develop
-git pull --ff-only
-git merge master
-git push
-```
-This example is for the moduleA contributor:  
-```
-git checkout master
-git pull --ff-only
-git checkout moduleA
-git pull --ff-only
-git merge master
-git push
-```
+This completes the cycle and master is now fully updated
