@@ -258,4 +258,33 @@ After the merge has been successfully completed on GitHub, the release mamanager
 git checkout master  
 git pull --ff-only  
 ```
-The release mamanager is now the only one with an updated develop branch. Everyone else must now synchronize their branches both remote and local. To archive this the integrator must add a comment to the completed pull request from develop branch to master.  
+The release mamanager is now the only one with an updated develop branch. Everyone else must now synchronize their branches both remote and local. To archive this the release mamanger must add a comment to the completed pull request from develop branch to master.  
+IMPORTANT! This is done remote on GitHub.    
+Add a comment to the pull request:   
+Open the shared repository on GitHub.  
+Select the Pull requests tab.  
+Select Closed to display completed pull requests.  
+Open the pull request for the merge from moduleA into develop.  
+Select the Conversation tab.  
+Scroll to the bottom of the page to the Add a comment text box.  
+Enter a message: 
+All contributors must be informed: @Integrator, @ContributorA @ContributorB @ContributorC are just examples on usernames.  
+After reading the message everyone must synchronize their branch with the changes.  
+This example is for the integrator:
+```
+git checkout master
+git pull --ff-only
+git checkout develop
+git pull --ff-only
+git merge master
+git push
+```
+This example is for the moduleA contributor:  
+```
+git checkout master
+git pull --ff-only
+git checkout moduleA
+git pull --ff-only
+git merge master
+git push
+```
