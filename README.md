@@ -288,6 +288,6 @@ Merge with master
 User A creates a pull request into master on GitHub
 User A selects User B as Reviewer on GitHub
 User B reviews, tests and approves the pull request.  
-User A merges the pull request while acting as Integrator.  
+User A merges the pull request while acting as Release Manager.  
   
 IMPORTANT! This can be realized with a minimum of two unique GitHub users
