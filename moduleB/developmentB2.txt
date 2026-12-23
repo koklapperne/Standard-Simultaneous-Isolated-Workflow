@@ -7,9 +7,10 @@ Class Patient{
   
   // Constructor
 
-  Public void Patient(std::string newId, std::string newName, std::string newDepartment){
-    Id = newId;
-    Name = newName;  
-    Department = newDepartment;
+  Public void Patient(std::string newId, std::string newName, std::string newDepartment)
+  {  
+     Id = newId;
+     Name = newName;  
+     Department = newDepartment;
   }
 } 
