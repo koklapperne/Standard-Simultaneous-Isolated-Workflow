@@ -1,1 +1,15 @@
-This is the developmentB2 file of the project 
+This is the developmentB2 file of the project. Her we try to add a bit of C++ code.
+
+Class Patient{
+  Private std::string Id;
+  private std::string Name;
+  Private std::string Department;
+  
+  // Constructor
+
+  Public void Patient(std::string newId, std::string newName, std::string newDepartment){
+    Id = newId;
+    Name = newName;  
+    Department = newDepartment;
+  }
+} 
